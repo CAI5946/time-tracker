@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "nodeflow_id": "2026-05-30-fix-tray-auto-stop",
+  "created_at": "2026-05-30T23:50:00Z",
+  "updated_at": "2026-05-31T00:02:00Z",
+  "last_heartbeat": "2026-05-31T00:02:00Z",
+  "mode": "simple-sequential",
+  "risk": "Low",
+  "document_budget": "none",
+  "worktree_policy": "not-needed",
+  "chain": ["nodeflow-execute", "nodeflow-verify", "nodeflow-handoff"],
+  "current_node": "completed",
+  "tasks": [],
+  "dag": { "groups": [], "computed_at": "2026-05-30T23:50:00Z" },
+  "findings": [
+    {
+      "task_id": "execute",
+      "category": "pattern",
+      "content": "项目采样循环通过检查 stop.flag 文件控制退出，异常会导致线程静默终止",
+      "scope": "project",
+      "created_at": "2026-05-30T23:55:00Z"
+    }
+  ],
+  "file_claims": {},
+  "checkpoints": [],
+  "subagents": [],
+  "blockers": [],
+  "learn_mode": false
+}

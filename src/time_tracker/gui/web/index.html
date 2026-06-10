@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="title-block">
+                <h1>Time Tracker</h1>
+            </div>
+            <div class="status-pill" aria-live="polite">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">检测中...</span>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section class="control-strip" aria-label="采集控制">
+                <div class="control-copy">
+                    <span class="section-label">采集控制</span>
+                    <p id="actionMessage" class="action-message" role="status" aria-live="polite">准备就绪</p>
+                </div>
+                <div class="controls">
+                    <label class="switch-container">
+                        <input type="checkbox" id="chkAutoStart">
+                        <span class="switch-slider"></span>
+                        <span class="switch-label">开机自启</span>
+                    </label>
+                    <div class="btn-stack">
+                        <button id="btnStart" class="btn btn-primary btn-toggle" disabled>启动</button>
+                        <button id="btnStop" class="btn btn-danger btn-toggle" disabled>停止</button>
+                    </div>
+                    <button id="btnRefresh" class="btn btn-quiet">刷新</button>
+                </div>
+            </section>
+
+            <section class="report-panel" aria-label="使用报告">
+                <div class="report-head">
+                    <div class="date-strip" aria-label="报告日期">
+                        <button id="btnPrev" class="icon-btn" aria-label="前一天">&lsaquo;</button>
+                        <input type="date" id="dateInput" aria-label="选择报告日期">
+                        <button id="btnNext" class="icon-btn" aria-label="后一天">&rsaquo;</button>
+                        <button id="btnToday" class="btn btn-quiet btn-compact">今天</button>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric-block metric-primary">
+                            <span class="section-label">当日总时长</span>
+                            <strong id="totalTime">--</strong>
+                        </div>
+                        <div class="metric-block">
+                            <span class="section-label">应用数</span>
+                            <strong id="appCount">0</strong>
+                        </div>
+                    </div>
+                </div>
+                <div id="chartContainer" class="chart-container" aria-live="polite">
+                    <div class="empty-state">正在加载...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

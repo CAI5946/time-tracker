@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.venv
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# PyInstaller
+#  Typically local to the developer
+build/
+dist/
+pdf/
+*.spec
+
+# Application data
+data/*.db
+data/time_tracker.db
+
+# Agent files / local scratch
+.antigravitycli/
+.claude/
+scratch/
+test_output.txt
+test-report.md
+*.log
+
+# IDEs
+.vscode/
+.idea/
